@@ -1,0 +1,23 @@
+{
+  "overview": "CampusCore is a full-featured college management system with three role-based portals for students, faculty, and administrators. Students can view grades, attendance, profiles, digital ID cards, and fee summaries. Faculty can manage attendance, mark assessments, and track syllabus progress. Admins can manage courses, timetables, examinations, and view analytics — all secured with real Internet Identity login.",
+  "features": [
+    "Student portal with gradebook, attendance tracker, digital ID card, course catalog, and fee summary",
+    "Faculty portal with attendance register, marks entry, student roster, and syllabus tracker",
+    "Admin portal with course/curriculum management, timetable, exam scheduling, and reports",
+    "Real role-based login with Internet Identity — no manual role selector",
+    "Persistent data storage for all profiles, grades, attendance records, and fees",
+    "Responsive design with light/dark mode support"
+  ],
+  "category": "education",
+  "tags": [
+    "college",
+    "management",
+    "student-portal",
+    "faculty",
+    "admin",
+    "attendance",
+    "gradebook",
+    "education"
+  ],
+  "last_updated": "2026-04-26T12:42:10.405Z"
+}

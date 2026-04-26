@@ -1,0 +1,346 @@
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   admin: nat;
+   faculty: FacultyId;
+   student: StudentId;
+   unassigned;
+ };
+type UserId = principal;
+type Timestamp = int;
+type TimeSlot = 
+ record {
+   endTime: text;
+   startTime: text;
+ };
+type SyllabusStatus = 
+ variant {
+   completed;
+   inProgress;
+   pending;
+ };
+type SyllabusProgressId = nat;
+type SyllabusProgress = 
+ record {
+   courseId: CourseId;
+   facultyId: FacultyId;
+   id: SyllabusProgressId;
+   percentageCovered: nat;
+   status: SyllabusStatus;
+   unitId: nat;
+   unitName: text;
+ };
+type StudentProfile = 
+ record {
+   admissionDate: Timestamp;
+   branchId: BranchId;
+   contactDetails: ContactDetails;
+   currentSemester: nat;
+   email: text;
+   emergencyContact: EmergencyContact;
+   enrollmentId: text;
+   enrollmentStatus: EnrollmentStatus;
+   id: StudentId;
+   name: text;
+   photoUrl: text;
+   "principal": UserId;
+ };
+type StudentId = nat;
+type PaymentTransaction = 
+ record {
+   amount: nat;
+   date: Timestamp;
+   feeRecordId: FeeRecordId;
+   id: PaymentId;
+   method: PaymentMethod;
+   receiptUrl: text;
+   referenceId: text;
+   status: PaymentStatus;
+   studentId: StudentId;
+ };
+type PaymentStatus = 
+ variant {
+   failed;
+   pending;
+   success;
+ };
+type PaymentMethod = 
+ variant {
+   card;
+   cash;
+   netBanking;
+   upi;
+ };
+type PaymentId = nat;
+type GradeId = nat;
+type Grade = 
+ record {
+   assessmentType: AssessmentType;
+   courseId: CourseId;
+   enteredByFacultyId: FacultyId;
+   id: GradeId;
+   marks: nat;
+   maxMarks: nat;
+   studentId: StudentId;
+   timestamp: Timestamp;
+ };
+type FeeType = 
+ variant {
+   hostel;
+   library;
+   tuition;
+ };
+type FeeStatus = 
+ variant {
+   overdue;
+   paid;
+   pending;
+ };
+type FeeRecordId = nat;
+type FeeRecord = 
+ record {
+   amount: nat;
+   dueDate: Timestamp;
+   feeType: FeeType;
+   id: FeeRecordId;
+   paidAmount: nat;
+   status: FeeStatus;
+   studentId: StudentId;
+ };
+type FacultyProfile = 
+ record {
+   assignedCourses: vec CourseId;
+   departmentId: DepartmentId;
+   designation: text;
+   email: text;
+   id: FacultyId;
+   name: text;
+   "principal": UserId;
+ };
+type FacultyId = nat;
+type ExamScheduleId = nat;
+type ExamSchedule = 
+ record {
+   courseId: CourseId;
+   date: Timestamp;
+   endTime: text;
+   examName: text;
+   id: ExamScheduleId;
+   invigilatorId: FacultyId;
+   seatingPlan: text;
+   startTime: text;
+ };
+type EnrollmentStatus = 
+ variant {
+   active;
+   graduated;
+   inactive;
+   suspended;
+ };
+type EmergencyContact = 
+ record {
+   name: text;
+   phone: text;
+   relation: text;
+ };
+type DepartmentId = nat;
+type Department = 
+ record {
+   code: text;
+   headOfDepartment: text;
+   id: DepartmentId;
+   name: text;
+ };
+type DayOfWeek = 
+ variant {
+   friday;
+   monday;
+   saturday;
+   thursday;
+   tuesday;
+   wednesday;
+ };
+type CourseId = nat;
+type Course = 
+ record {
+   branchId: BranchId;
+   classroom: text;
+   code: text;
+   credits: nat;
+   dayOfWeek: DayOfWeek;
+   facultyId: FacultyId;
+   id: CourseId;
+   name: text;
+   semester: nat;
+   timeSlot: TimeSlot;
+ };
+type ContactDetails = 
+ record {
+   address: text;
+   city: text;
+   phone: text;
+ };
+type ClassroomScheduleId = nat;
+type ClassroomSchedule = 
+ record {
+   classroomId: text;
+   courseId: CourseId;
+   dayOfWeek: DayOfWeek;
+   facultyId: FacultyId;
+   id: ClassroomScheduleId;
+   timeSlot: TimeSlot;
+ };
+type BranchId = nat;
+type Branch = 
+ record {
+   code: text;
+   departmentId: DepartmentId;
+   id: BranchId;
+   name: text;
+   totalSemesters: nat;
+ };
+type AttendanceStatus = 
+ variant {
+   absent;
+   late;
+   present;
+ };
+type AttendanceRecord = 
+ record {
+   courseId: CourseId;
+   date: Timestamp;
+   id: AttendanceId;
+   markedByFacultyId: FacultyId;
+   status: AttendanceStatus;
+   studentId: StudentId;
+ };
+type AttendanceId = nat;
+type AssessmentType = 
+ variant {
+   assignment;
+   final;
+   quiz;
+   test;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  adminCreateBranch: (name: text, code: text, departmentId: DepartmentId,
+   totalSemesters: nat) -> (Branch);
+  adminCreateClassroomSchedule: (courseId: CourseId, facultyId: FacultyId,
+   classroomId: text, dayOfWeek: DayOfWeek, timeSlot: TimeSlot) ->
+   (variant {
+      conflict: text;
+      ok: ClassroomSchedule;
+    });
+  adminCreateCourse: (name: text, code: text, credits: nat, branchId:
+   BranchId, semester: nat, facultyId: FacultyId, classroom: text, timeSlot:
+   TimeSlot, dayOfWeek: DayOfWeek) -> (Course);
+  adminCreateDepartment: (name: text, code: text, headOfDepartment: text) ->
+   (Department);
+  adminCreateExamSchedule: (examName: text, courseId: CourseId, date:
+   Timestamp, startTime: text, endTime: text, invigilatorId: FacultyId,
+   seatingPlan: text) -> (ExamSchedule);
+  adminDeleteBranch: (id: BranchId) -> (bool);
+  adminDeleteClassroomSchedule: (id: ClassroomScheduleId) -> (bool);
+  adminDeleteCourse: (id: CourseId) -> (bool);
+  adminDeleteDepartment: (id: DepartmentId) -> (bool);
+  adminDeleteExamSchedule: (id: ExamScheduleId) -> (bool);
+  adminGetAllFaculty: () -> (vec FacultyProfile) query;
+  adminGetAllFeeRecords: () -> (vec FeeRecord) query;
+  adminGetAllStudents: () -> (vec StudentProfile) query;
+  adminGetAttendanceReport: () -> (vec AttendanceRecord) query;
+  adminGetBranches: () -> (vec Branch) query;
+  adminGetCourses: () -> (vec Course) query;
+  adminGetDepartments: () -> (vec Department) query;
+  adminGetExamSchedules: () -> (vec ExamSchedule) query;
+  adminGetResultAnalysis: () -> (vec Grade) query;
+  adminGetTimetable: () -> (vec ClassroomSchedule) query;
+  adminUpdateBranch: (id: BranchId, branch: Branch) -> (bool);
+  adminUpdateCourse: (id: CourseId, course: Course) -> (bool);
+  adminUpdateDepartment: (id: DepartmentId, dept: Department) -> (bool);
+  adminUpdateExamSchedule: (id: ExamScheduleId, schedule: ExamSchedule) ->
+   (bool);
+  adminUpdateFeeRecord: (id: FeeRecordId, paidAmount: nat, status:
+   FeeStatus) -> (bool);
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  calculateCGPA: (studentId: StudentId) -> (float64) query;
+  createFacultyProfile: ("principal": UserId, name: text, email: text,
+   departmentId: DepartmentId, designation: text, assignedCourses:
+   vec CourseId) -> (FacultyProfile);
+  createFeeRecord: (studentId: StudentId, feeType: FeeType, amount: nat,
+   paidAmount: nat, dueDate: Timestamp, status: FeeStatus) -> (FeeRecord);
+  createStudentProfile: ("principal": UserId, name: text, email: text,
+   enrollmentId: text, admissionDate: Timestamp, contactDetails:
+   ContactDetails, emergencyContact: EmergencyContact, photoUrl: text,
+   enrollmentStatus: EnrollmentStatus, currentSemester: nat, branchId:
+   BranchId) -> (StudentProfile);
+  deleteAttendanceRecord: (id: AttendanceId) -> (bool);
+  deleteFacultyProfile: (facultyId: FacultyId) -> (bool);
+  deleteFeeRecord: (id: FeeRecordId) -> (bool);
+  deleteGrade: (id: GradeId) -> (bool);
+  deleteStudentProfile: (studentId: StudentId) -> (bool);
+  enterGrade: (studentId: StudentId, courseId: CourseId, assessmentType:
+   AssessmentType, marks: nat, maxMarks: nat, enteredByFacultyId: FacultyId,
+   timestamp: Timestamp) -> (Grade);
+  getAttendanceByFacultyCourse: (facultyId: FacultyId, courseId: CourseId) ->
+   (vec AttendanceRecord) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getFacultyProfile: (facultyId: FacultyId) -> (opt FacultyProfile) query;
+  getFacultySchedule: (facultyId: FacultyId) -> (vec Course) query;
+  getFacultyStudentRoster: (courseId: CourseId) -> (vec StudentProfile) query;
+  getMarksByFacultyCourse: (courseId: CourseId) -> (vec Grade) query;
+  getMyAttendance: () -> (vec AttendanceRecord) query;
+  getMyFacultyProfile: () -> (opt FacultyProfile) query;
+  getMyFees: () -> (vec FeeRecord) query;
+  getMyGrades: () -> (vec Grade) query;
+  getMyPaymentHistory: () -> (vec PaymentTransaction) query;
+  getMyRole: () -> (UserRole) query;
+  getMyStudentProfile: () -> (opt StudentProfile) query;
+  getPaymentHistory: (studentId: StudentId) -> (vec PaymentTransaction) query;
+  getStudentAttendance: (studentId: StudentId) ->
+   (vec AttendanceRecord) query;
+  getStudentAttendanceSummary: (studentId: StudentId) ->
+   (vec record {
+          CourseId;
+          nat;
+        }) query;
+  getStudentCourseAttendance: (studentId: StudentId, courseId: CourseId) ->
+   (vec AttendanceRecord) query;
+  getStudentCourseGrades: (studentId: StudentId, courseId: CourseId) ->
+   (vec Grade) query;
+  getStudentCourses: (studentId: StudentId) -> (vec Course) query;
+  getStudentFees: (studentId: StudentId) -> (vec FeeRecord) query;
+  getStudentGrades: (studentId: StudentId) -> (vec Grade) query;
+  getStudentProfile: (studentId: StudentId) -> (opt StudentProfile) query;
+  getSyllabusProgress: (facultyId: FacultyId, courseId: CourseId) ->
+   (vec SyllabusProgress) query;
+  isCallerAdmin: () -> (bool) query;
+  markAttendance: (studentId: StudentId, courseId: CourseId, date: Timestamp,
+   status: AttendanceStatus, markedByFacultyId: FacultyId) ->
+   (AttendanceRecord);
+  recordPayment: (studentId: StudentId, feeRecordId: FeeRecordId, amount:
+   nat, date: Timestamp, method: PaymentMethod, referenceId: text,
+   receiptUrl: text) -> (PaymentTransaction);
+  submitFinalGrades: (courseId: CourseId, gradeInputs:
+   vec record {
+         marks: nat;
+         maxMarks: nat;
+         studentId: StudentId;
+       }) -> (vec Grade);
+  updateAttendanceRecord: (id: AttendanceId, "record": AttendanceRecord) ->
+   (bool);
+  updateFacultyProfile: (facultyId: FacultyId, profile: FacultyProfile) ->
+   (bool);
+  updateFeeRecord: (id: FeeRecordId, "record": FeeRecord) -> (bool);
+  updateGrade: (id: GradeId, grade: Grade) -> (bool);
+  updateStudentProfile: (studentId: StudentId, profile: StudentProfile) ->
+   (bool);
+  upsertSyllabusProgress: (facultyId: FacultyId, courseId: CourseId, unitId:
+   nat, unitName: text, status: SyllabusStatus, percentageCovered: nat) ->
+   (SyllabusProgress);
+}

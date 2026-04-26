@@ -1,0 +1,278 @@
+// Version: 1.0.0
+type AdminUser__34067138 =
+  {email : Text; id : Nat; name : Text; principal : UserId__158757552};
+type AssessmentType__344907246 = {#assignment; #final; #quiz; #test};
+type AttendanceId__91187254 = Nat;
+type AttendanceRecord__699091857 =
+  {
+    courseId : CourseId__927523888;
+    date : Timestamp__301639476;
+    id : AttendanceId__91187254;
+    markedByFacultyId : FacultyId__677689694;
+    status : AttendanceStatus__1021638340;
+    studentId : StudentId__585118929
+  };
+type AttendanceStatus__1021638340 = {#absent; #late; #present};
+type BranchId__614897760 = Nat;
+type Branch__657761869 =
+  {
+    code : Text;
+    departmentId : DepartmentId__275990220;
+    id : BranchId__614897760;
+    name : Text;
+    totalSemesters : Nat
+  };
+type ClassroomScheduleId__284549848 = Nat;
+type ClassroomSchedule__1043682811 =
+  {
+    classroomId : Text;
+    courseId : CourseId__927523888;
+    dayOfWeek : DayOfWeek__48230536;
+    facultyId : FacultyId__677689694;
+    id : ClassroomScheduleId__284549848;
+    timeSlot : TimeSlot__507055954
+  };
+type ContactDetails__311411695 = {address : Text; city : Text; phone : Text};
+type CourseId__927523888 = Nat;
+type Course__321233390 =
+  {
+    branchId : BranchId__614897760;
+    classroom : Text;
+    code : Text;
+    credits : Nat;
+    dayOfWeek : DayOfWeek__48230536;
+    facultyId : FacultyId__677689694;
+    id : CourseId__927523888;
+    name : Text;
+    semester : Nat;
+    timeSlot : TimeSlot__507055954
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DayOfWeek__48230536 =
+  {#friday; #monday; #saturday; #thursday; #tuesday; #wednesday};
+type DepartmentId__275990220 = Nat;
+type Department__969327984 =
+  {
+    code : Text;
+    headOfDepartment : Text;
+    id : DepartmentId__275990220;
+    name : Text
+  };
+type EmergencyContact__593508424 =
+  {name : Text; phone : Text; relation : Text};
+type EnrollmentStatus__553717570 =
+  {#active; #graduated; #inactive; #suspended};
+type ExamScheduleId__1013155785 = Nat;
+type ExamSchedule__614206893 =
+  {
+    courseId : CourseId__927523888;
+    date : Timestamp__301639476;
+    endTime : Text;
+    examName : Text;
+    id : ExamScheduleId__1013155785;
+    invigilatorId : FacultyId__677689694;
+    seatingPlan : Text;
+    startTime : Text
+  };
+type FacultyId__677689694 = Nat;
+type FacultyProfile__274241074 =
+  {
+    assignedCourses : [CourseId__927523888];
+    departmentId : DepartmentId__275990220;
+    designation : Text;
+    email : Text;
+    id : FacultyId__677689694;
+    name : Text;
+    principal : UserId__158757552
+  };
+type FeeRecordId__222284102 = Nat;
+type FeeRecord__677125963 =
+  {
+    amount : Nat;
+    dueDate : Timestamp__301639476;
+    feeType : FeeType__859402884;
+    id : FeeRecordId__222284102;
+    paidAmount : Nat;
+    status : FeeStatus__1058318181;
+    studentId : StudentId__585118929
+  };
+type FeeStatus__1058318181 = {#overdue; #paid; #pending};
+type FeeType__859402884 = {#hostel; #library; #tuition};
+type GradeId__515166698 = Nat;
+type Grade__287079990 =
+  {
+    assessmentType : AssessmentType__344907246;
+    courseId : CourseId__927523888;
+    enteredByFacultyId : FacultyId__677689694;
+    id : GradeId__515166698;
+    marks : Nat;
+    maxMarks : Nat;
+    studentId : StudentId__585118929;
+    timestamp : Timestamp__301639476
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PaymentId__1028686908 = Nat;
+type PaymentMethod__554248341 = {#card; #cash; #netBanking; #upi};
+type PaymentStatus__288589824 = {#failed; #pending; #success};
+type PaymentTransaction__666417067 =
+  {
+    amount : Nat;
+    date : Timestamp__301639476;
+    feeRecordId : FeeRecordId__222284102;
+    id : PaymentId__1028686908;
+    method : PaymentMethod__554248341;
+    receiptUrl : Text;
+    referenceId : Text;
+    status : PaymentStatus__288589824;
+    studentId : StudentId__585118929
+  };
+type StudentId__585118929 = Nat;
+type StudentProfile__26817753 =
+  {
+    admissionDate : Timestamp__301639476;
+    branchId : BranchId__614897760;
+    contactDetails : ContactDetails__311411695;
+    currentSemester : Nat;
+    email : Text;
+    emergencyContact : EmergencyContact__593508424;
+    enrollmentId : Text;
+    enrollmentStatus : EnrollmentStatus__553717570;
+    id : StudentId__585118929;
+    name : Text;
+    photoUrl : Text;
+    principal : UserId__158757552
+  };
+type SyllabusProgressId__400113431 = Nat;
+type SyllabusProgress__45458675 =
+  {
+    courseId : CourseId__927523888;
+    facultyId : FacultyId__677689694;
+    id : SyllabusProgressId__400113431;
+    percentageCovered : Nat;
+    status : SyllabusStatus__164492764;
+    unitId : Nat;
+    unitName : Text
+  };
+type SyllabusStatus__164492764 = {#completed; #inProgress; #pending};
+type TimeSlot__507055954 = {endTime : Text; startTime : Text};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1047618515 =
+  {
+    #admin : Nat;
+    #faculty : FacultyId__677689694;
+    #student : StudentId__585118929;
+    #unassigned
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable adminCounter : {var value : Nat};
+  stable admins :
+    {
+      var root : Node__46230540<Nat, AdminUser__34067138>;
+      var size : Nat__490723111
+    };
+  stable attendanceCounter : {var value : Nat};
+  stable attendanceRecords :
+    {
+      var root :
+        Node__46230540<AttendanceId__91187254, AttendanceRecord__699091857>;
+      var size : Nat__490723111
+    };
+  stable branchCounter : {var value : Nat};
+  stable branches :
+    {
+      var root : Node__46230540<BranchId__614897760, Branch__657761869>;
+      var size : Nat__490723111
+    };
+  stable classroomScheduleCounter : {var value : Nat};
+  stable classroomSchedules :
+    {
+      var root :
+        Node__46230540<ClassroomScheduleId__284549848,
+                        ClassroomSchedule__1043682811>;
+      var size : Nat__490723111
+    };
+  stable courseCounter : {var value : Nat};
+  stable courses :
+    {
+      var root : Node__46230540<CourseId__927523888, Course__321233390>;
+      var size : Nat__490723111
+    };
+  stable departments :
+    {
+      var root :
+        Node__46230540<DepartmentId__275990220, Department__969327984>;
+      var size : Nat__490723111
+    };
+  stable deptCounter : {var value : Nat};
+  stable examScheduleCounter : {var value : Nat};
+  stable examSchedules :
+    {
+      var root :
+        Node__46230540<ExamScheduleId__1013155785, ExamSchedule__614206893>;
+      var size : Nat__490723111
+    };
+  stable faculty :
+    {
+      var root :
+        Node__46230540<FacultyId__677689694, FacultyProfile__274241074>;
+      var size : Nat__490723111
+    };
+  stable facultyCounter : {var value : Nat};
+  stable feeCounter : {var value : Nat};
+  stable feeRecords :
+    {
+      var root : Node__46230540<FeeRecordId__222284102, FeeRecord__677125963>;
+      var size : Nat__490723111
+    };
+  stable gradeCounter : {var value : Nat};
+  stable grades :
+    {
+      var root : Node__46230540<GradeId__515166698, Grade__287079990>;
+      var size : Nat__490723111
+    };
+  stable paymentCounter : {var value : Nat};
+  stable payments :
+    {
+      var root :
+        Node__46230540<PaymentId__1028686908, PaymentTransaction__666417067>;
+      var size : Nat__490723111
+    };
+  stable principalRoles :
+    {
+      var root : Node__46230540<UserId__158757552, UserRole__1047618515>;
+      var size : Nat__490723111
+    };
+  stable studentCounter : {var value : Nat};
+  stable students :
+    {
+      var root :
+        Node__46230540<StudentId__585118929, StudentProfile__26817753>;
+      var size : Nat__490723111
+    };
+  stable syllabusProgress :
+    {
+      var root :
+        Node__46230540<SyllabusProgressId__400113431,
+                        SyllabusProgress__45458675>;
+      var size : Nat__490723111
+    };
+  stable syllabusProgressCounter : {var value : Nat}
+};
